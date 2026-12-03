@@ -1,0 +1,32 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "arm-monitor",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/arm-monitor",
+      "toolchainFile": "${sourceDir}/cmake/arm-gcc.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "MinSizeRel", "DBW_ENABLE_MOTOR": "OFF" }
+    },
+    {
+      "name": "arm-bench",
+      "inherits": "arm-monitor",
+      "binaryDir": "${sourceDir}/build/arm-bench",
+      "cacheVariables": { "DBW_ENABLE_MOTOR": "ON" }
+    },
+    {
+      "name": "host",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "arm-monitor", "configurePreset": "arm-monitor" },
+    { "name": "arm-bench", "configurePreset": "arm-bench" },
+    { "name": "host", "configurePreset": "host" }
+  ],
+  "testPresets": [
+    { "name": "host", "configurePreset": "host", "output": { "outputOnFailure": true } }
+  ]
+}
